@@ -29,15 +29,15 @@ The script uses [rembg](https://github.com/danielgatis/rembg) with the u2net mod
 
 Python 3.10–3.12 (onnxruntime doesn't ship wheels for the newest Python versions yet — if `pip install` fails on onnxruntime, that's why).
 
-```bash
-pip install -r ~/.claude/skills/bg-cut/requirements.txt
-```
-
-Or directly:
+Install the dependencies into a venv inside the skill — system pythons are usually PEP 668-managed these days, so bare `pip install` fails anyway:
 
 ```bash
-pip install rembg==2.0.61 onnxruntime==1.20.1 Pillow==11.1.0
+cd ~/.claude/skills/bg-cut
+python3.10 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 ```
+
+The skill runs the script with `.venv/bin/python` when the venv exists.
 
 Tested on macOS (Apple Silicon). Should work on Linux and Windows too — it's all CPU-based Python, no GPU required.
 
